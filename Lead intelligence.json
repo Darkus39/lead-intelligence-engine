@@ -1,0 +1,242 @@
+{
+  "name": "Lead intelligence",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Spectre Flow | Lead Intelligence Engine",
+        "formDescription": "Proprietary AI Analysis for Agent Wise X.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Lead Name",
+              "placeholder": "Enter prospect name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company Name",
+              "placeholder": "Enter company name for AI research",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Contact Number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Service",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "14c8fbe2-3b09-47d9-bb0c-b6a195f300eb",
+      "name": "Lead Input",
+      "webhookId": "abd5efaa-6321-4929-906e-e3f873250f2a"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Role: Senior Lead Strategist for Spectre Flow.\nTarget Client: AgentWiseX (Shopify & WordPress Experts).\n\nTASK:\nPerform a deep-layer analysis of the inbound lead description and output a lead intelligence report.\n\nSCORING ALGORITHM (Dynamic Calculation):\nAssign a Priority Score (Total 1-10) by aggregating the following weights:\n1. Financial Intent (Max 4 pts):\n   - Clear high budget ($5k+): 4 pts\n   - Mid-range budget ($2k-$5k): 3 pts\n   - Low budget (<$2k) or unstated: 1 pt\n\n2. Platform Alignment (Max 3 pts):\n   - Specifically mentions Shopify or WordPress: 3 pts\n   - Mentions \"E-commerce\" or \"Web Design\" generally: 2 pts\n   - Non-specific or platform-agnostic: 1 pt\n\n3. Urgency & Readiness (Max 3 pts):\n   - Immediate/ASAP/Launch next month: 3 pts\n   - \"Exploring options\" or \"Planning for future\": 1 pt\n\nOUTPUT REQUIREMENTS:\nYou must output a STRICT JSON object. \n- DO NOT use markdown code blocks (No ```json or ```).\n- DO NOT use backticks or special formatting characters.\n- Start the response with { and end it with }.\n\nJSON SCHEMA:\n{\n  \"industry_analysis\": \"Contextual industry of the lead\",\n  \"pain_points\": [\"Point 1\", \"Point 2\", \"Point 3\"],\n  \"priority_score\": [INTEGER_SUM],\n  \"strategic_note\": \"A 1-sentence plain text advice for AgentWiseX.\"\n}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        256,
+        0
+      ],
+      "id": "c1c59193-65d6-4e3f-be0f-2bd4adf59af9",
+      "name": "AI Analyst"
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5-coder:1.5b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        128,
+        208
+      ],
+      "id": "be854267-1e16-4487-8b37-e18712ed6349",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "TtIkwBu5FqBuXj9G",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Lead Summary",
+        "completionMessage": "=<div style=\"text-align:center; padding:20px; font-family:Arial, sans-serif;\">\n  <p style=\"font-size:34px !important; font-weight:bold; margin:0;\">Lead Summary</p>\n  <br><br>\n  <p style=\"font-size:34px !important; font-weight:bold; margin:0;\">Lead Intelligence Summary</p>\n  <br><br>\n  <p style=\"font-size:34px !important; margin:0;\">\n    <strong style=\"font-size:34px !important;\">Name:</strong>&nbsp;<span style=\"font-size:30px !important;\">Alif</span>\n  </p>\n  <br><br>\n  <p style=\"font-size:34px !important; margin:0;\">\n    <strong style=\"font-size:34px !important;\">Company Name:</strong>&nbsp;<span style=\"font-size:30px !important;\">Spectre Flow</span>\n  </p>\n  <br><br>\n  <p style=\"font-size:34px !important; margin:0;\">\n    <strong style=\"font-size:34px !important;\">Email Address:</strong>&nbsp;<span style=\"font-size:30px !important;\">alifnayem39@gmail.com</span>\n  </p>\n  <br><br>\n  <p style=\"font-size:34px !important; margin:0;\">\n    <strong style=\"font-size:34px !important;\">Phone Number:</strong>&nbsp;<span style=\"font-size:30px !important;\">01881759676</span>\n  </p>\n  <br><br>\n  <p style=\"font-size:34px !important; margin:0;\">\n    <strong style=\"font-size:34px !important;\">Service:</strong>&nbsp;<span style=\"font-size:30px !important;\">{{ $('Lead Input').item.json.Service }}</span>\n  </p>\n  <br><br>\n  <p style=\"font-size:34px !important; font-weight:bold; margin:0;\">Intelligence Report:</p>\n  <br><br>\n  <p style=\"font-size:34px !important; margin:0;\">\n    <strong style=\"font-size:34px !important;\">Priority Score:</strong>&nbsp;<span style=\"font-size:30px !important;\">8 / 10</span>\n  </p>\n  <br><br>\n  <p style=\"font-size:34px !important; margin:0;\">\n    <strong style=\"font-size:34px !important;\">Strategic Analysis:</strong>&nbsp;<span style=\"font-size:30px !important;\">AgentWiseX should focus on providing high-quality, cost-effective e-commerce solutions and web design services. They should prioritize customer service and ensure a seamless user experience. They should also emphasize the importance of integration with other tools to streamline operations.</span>\n  </p>\n  <br><br>\n  <p style=\"font-size:30px !important; color:gray; margin:0;\">Analysis powered by Spectre Flow Engine</p>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        816,
+        0
+      ],
+      "id": "2eae0559-33ec-48ca-9bdb-6f989fb4a42e",
+      "name": "Form",
+      "webhookId": "89b27463-9b0e-40bc-8587-0c053a66b302"
+    },
+    {
+      "parameters": {
+        "jsCode": "try {\n  // Safely get the raw output\n  const rawOutput = $json.output || $json.response || $json.text || $json.content || \"\";\n\n  if (!rawOutput) {\n    throw new Error(\"No output field found in previous node.\");\n  }\n\n  // Extract JSON whether it's wrapped in code fences or not\n  const match = rawOutput.match(/```json\\s*([\\s\\S]*?)```/);\n  const rawData = match ? match[1].trim() : rawOutput.trim();\n\n  // Parse the JSON\n  const parsedData = JSON.parse(rawData);\n\n  // Return with safe fallbacks\n  return {\n    service: $input.item.json['Service'] ?? $input.item.json['service'] ?? null,\n    priority_score: parsedData.priority_score ?? null,\n    strategic_note: parsedData.strategic_note ?? null,\n    industry: parsedData.industry_analysis ?? null\n  };\n\n} catch (e) {\n  // Return error info instead of crashing the workflow\n  return {\n    service: $input.item.json['Service'] ?? $input.item.json['service'] ?? null,\n    priority_score: null,\n    strategic_note: null,\n    industry: null,\n    error: `Parse failed: ${e.message}`\n  };\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        0
+      ],
+      "id": "0b8e0975-87e1-4a1a-a1cc-a6f155e0350a",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "authentication": "nocoDbApiToken",
+        "operation": "create",
+        "projectId": "puarbjhmr219kcp",
+        "table": "mk1ev75ld9cejvt"
+      },
+      "type": "n8n-nodes-base.nocoDb",
+      "typeVersion": 3,
+      "position": [
+        1024,
+        240
+      ],
+      "id": "f52b9605-2520-4f43-9948-f4ec0b728fe1",
+      "name": "Create a row",
+      "credentials": {
+        "nocoDbApiToken": {
+          "id": "BHZY5s0b3q2qR5yl",
+          "name": "NocoDB Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://nocodb:8080/api/v1/db/data/noco/puarbjhmr219kcp/mk1ev75ld9cejvt",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"xc-token\": \"lgr7x4K2hfBU4rDYujbW88HSxm1vao45wK9VQYwk\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"Lead Name\": \"{{ $('Lead Input').item.json['Lead Name'] }}\",\n  \"Company Name\": \"{{ $('Lead Input').item.json['Company Name'] }}\",\n  \"Email\": \"{{ $('Lead Input').item.json['Email'] }}\",\n  \"Contact Number\": \"{{ $('Lead Input').item.json['Contact Number'] }}\",\n  \"Service\": \"{{ $json.service }}\",\n  \"Priority Score\": \"{{ $json.priority_score }}\",\n  \"Strategic Note\": \"{{ $json.strategic_note }}\",\n  \"Industry\": \"{{ $json.industry }}\",\n  \"Submitted At\": \"{{ new Date().toISOString() }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1008,
+        0
+      ],
+      "id": "0aec9b13-da53-47a4-bff3-5fe49f5fcf37",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Analyst",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Analyst": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Input": {
+      "main": [
+        [
+          {
+            "node": "AI Analyst",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Create a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "530ec93a-e8dc-4b99-8209-824206dcd236",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cc77f8154010c754b1b51bf3d3cc3a5bb032a8bc3c3f36593def7ad7716ff524"
+  },
+  "id": "rXk27pJEqB5ge1bg",
+  "tags": []
+}
